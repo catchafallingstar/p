@@ -28,7 +28,11 @@ function renderEducation(data) {
     const box = el("div", { class: "item" });
     box.appendChild(el("div", { class: "item-title", text: e.school }));
     box.appendChild(el("div", { class: "muted", text: `${e.degree} • ${e.years}` }));
-    if (e.details) box.appendChild(el("div", { style: "margin-top: 8px;", text: e.details }));
+    if (e.award) {
+      box.appendChild(el("p", { class: "education-award" }, [
+        el("strong", { text: "Award: " }), document.createTextNode(e.award)
+      ]));
+    }
     wrap.appendChild(box);
   });
 }
@@ -80,7 +84,7 @@ function projectCard(p) {
   if (categories.length || p.date) {
     const meta = el("div", { class: "project-meta" });
     categories.forEach((category) => {
-      meta.appendChild(el("span", { class: "project-context", text: category }));
+      meta.appendChild(el("span", { class: "project-category", text: category }));
     });
     if (p.date) meta.appendChild(el("span", { class: "project-date", text: p.date }));
     content.appendChild(meta);
@@ -165,9 +169,6 @@ function setupProjectFilters(data) {
 
   let currentSearch = "";
   let currentCategory = "All Projects";
-  const knownDomains = ["Machine Learning", "Automated Testing", "Web Development", "Accessibility", "Database", "Databases", "AI & Systems", "Web Scraping"];
-  const knownTechnologies = ["Python", "C++", "SQL", "JavaScript", "HTML/CSS/JS", "Java", "React", "Vite", "Django", "Streamlit", "PostgreSQL", "AWS", "Linux"];
-
   const normalizeSearch = (value) => String(value ?? "")
     .toLocaleLowerCase()
     .trim()
@@ -182,15 +183,28 @@ function setupProjectFilters(data) {
   });
 
   filtersWrap.innerHTML = "";
-  const extractedDomains = new Set();
-  const extractedTechnologies = new Set();
-
-  data.projects.forEach((project) => {
-    (project.tags || []).forEach((tag) => {
-      if (knownDomains.includes(tag)) extractedDomains.add(tag);
-      else if (knownTechnologies.includes(tag)) extractedTechnologies.add(tag);
-    });
-  });
+  // Use the same labels for buttons and matching, including new project data.
+  const key = label => label.trim().toLowerCase();
+  const domains = new Map();
+  const skills = new Map();
+  const labels = new Map();
+  for (const project of data.projects) {
+    const keys = new Set();
+    for (const [items, group] of [[project.categories, domains], [project.tags, skills]]) {
+      for (const label of items || []) {
+        if (!label?.trim()) continue;
+        keys.add(key(label));
+        if (!group.has(key(label))) group.set(key(label), label.trim());
+      }
+    }
+    if (!keys.size) {
+      keys.add(key(project.name));
+      domains.set(key(project.name), project.name);
+    }
+    labels.set(project, keys);
+  }
+  for (const name of domains.keys()) skills.delete(name);
+  const sorted = group => new Set([...group.values()].sort((a,b) => a.localeCompare(b)));
 
   function selectFilter(button, value) {
     currentCategory = value;
@@ -240,8 +254,8 @@ function setupProjectFilters(data) {
   allGroup.appendChild(allButtonWrap);
   filtersWrap.appendChild(allGroup);
 
-  buildFilterRow("Domain", extractedDomains);
-  buildFilterRow("Technology", extractedTechnologies);
+  buildFilterRow("Domain", sorted(domains));
+  buildFilterRow("Tools & skills", sorted(skills));
 
   /*
    * Search stays independent from the filters, so visitors can combine a
@@ -272,7 +286,7 @@ function setupProjectFilters(data) {
 
   function renderFilteredProjects() {
     data.projects.forEach(p => {
-      const matchesCategory = currentCategory === "All Projects" || (p.tags || []).some((tag) => tag.toLocaleLowerCase() === currentCategory.toLocaleLowerCase());
+      const matchesCategory = currentCategory === "All Projects" || labels.get(p).has(key(currentCategory));
       const searchString = normalizeSearch([
         p.name,
         p.date,

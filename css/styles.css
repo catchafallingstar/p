@@ -1188,3 +1188,15 @@ main {
 .education-award { margin: .75rem 0 0; line-height: 1.55; }
 .education-award strong { color: var(--accent); }
 .filter-group { min-width: 0; }
+
+.contact-line { margin-bottom:15px }
+.experience-line { margin-bottom:8px }
+.code-symbol { font: bold 2.5rem monospace; color:var(--muted) }
+.preview-label { margin-top:10px; font-weight:bold; color:var(--muted); letter-spacing:2px; text-transform:uppercase }
+.fa-bars::before {content:"☰"}
+.fa-times::before {content:"×"}
+#typed-about { white-space:pre-wrap }
+.icon-link { width:auto; padding-inline:.65rem; font-size:.85rem }
+.contact-form-wrap p { margin:1rem 0 }
+
+#filterToggle, .project-filter-btn { scroll-margin-block: 100px; }

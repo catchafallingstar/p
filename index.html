@@ -3,14 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Melody Bai — Software Engineer</title>
   <meta name="description" content="Melody Bai is a computer science student at the University of Michigan building reliable, accessible software." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=20261221-4" />
+  <link rel="stylesheet" href="css/styles.css?v=privacy-1" />
 </head>
 
 <body>
@@ -49,7 +47,7 @@
 
     <div class="hero-actions">
       <a class="hero-action" href="#projects-sec">View projects ↓</a>
-      <a class="hero-action" href="https://github.com/catchafallingstar" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="hero-action" href="https://github.com/catchafallingstar" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a class="hero-action" href="resume.html">Résumé ↗</a>
     </div>
   </div>
@@ -122,7 +120,7 @@
       </div>
 
       <div class="search-wrap">
-        <input id="projectSearch" class="search" type="search" placeholder="Search by project, skill, or category…" aria-label="Search projects" autocomplete="off" spellcheck="false" />
+        <input id="projectSearch" maxlength="120" aria-description="Search runs on this device. Maximum 120 characters." class="search" type="search" placeholder="Search by project, skill, or category…" aria-label="Search projects" autocomplete="off" spellcheck="false" />
         <button id="projectSearchClear" class="btn secondary-btn search-clear hidden" type="button">Clear search</button>
         <button id="filterToggle" class="btn secondary-btn" aria-expanded="false" aria-controls="projectFilters">Filter: All ▾</button>
       </div>
@@ -147,23 +145,9 @@
         </div>
 
         <div class="contact-form-wrap">
-          <form action="https://formspree.io/f/mbljdvnk" method="POST" class="contact-form">
-            <div class="form-group">
-              <label for="contact-name">Name</label>
-              <input type="text" id="contact-name" name="name" required placeholder="your name" />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="youremail@example.com" />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" required placeholder="Enter your text here..."></textarea>
-            </div>
-            <button type="submit" class="btn submit-btn">
-              Send message <i class="fas fa-paper-plane" aria-hidden="true"></i>
-            </button>
-          </form>
+          <h3>Send me an email</h3>
+          <p>This opens your email app. You can review your message before sending it.</p>
+          <a class="btn submit-btn" href="mailto:bxybai@umich.edu">Write an email</a>
         </div>
       </div>
     </section>
@@ -175,8 +159,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=20261221-4"></script>
-  <script src="js/app.js?v=20261221-4"></script>
+  <script src="js/data.js?v=privacy-1"></script>
+  <script src="js/app.js?v=privacy-1"></script>
 </body>
 
 </html>

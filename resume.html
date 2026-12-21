@@ -3,397 +3,18 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Xingyang (Melody) Bai - Resume</title>
   <meta name="description" content="Resume of Xingyang (Melody) Bai, a University of Michigan computer science student focused on backend systems, accessibility, testing, and data pipelines." />
-  <style>
-    :root {
-      --um-blue: #00274c;
-      --um-blue-light: #1f5b89;
-      --um-maize: #ffcb05;
-      --ink: #17191d;
-      --muted: #4d5662;
-      --paper: #ffffff;
-      --canvas: #e9edf2;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      background: var(--canvas);
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--canvas);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10.5pt;
-      line-height: 1.24;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:hover,
-    a:focus-visible {
-      color: var(--um-blue-light);
-      text-decoration: underline;
-    }
-
-    .resume-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: min(8.5in, calc(100% - 2rem));
-      margin: 1rem auto 0.7rem;
-      gap: 1rem;
-    }
-
-    .toolbar-link,
-    .print-button {
-      min-height: 40px;
-      padding: 0.65rem 1rem;
-      border: 1px solid rgba(0, 39, 76, 0.25);
-      border-radius: 8px;
-      font: 700 0.86rem/1 Arial, Helvetica, sans-serif;
-      cursor: pointer;
-    }
-
-    .toolbar-link {
-      display: inline-flex;
-      align-items: center;
-      color: var(--um-blue);
-      background: #ffffff;
-    }
-
-    .print-button {
-      color: var(--um-blue);
-      background: var(--um-maize);
-      border-color: #e1b400;
-    }
-
-    .resume-page {
-      position: relative;
-      width: min(8.5in, calc(100% - 2rem));
-      min-height: 11in;
-      margin: 0 auto 2rem;
-      padding: 0.36in 0.5in 0.2in;
-      overflow: visible;
-      background: var(--paper);
-      box-shadow: 0 18px 50px rgba(0, 20, 40, 0.16);
-    }
-
-    .resume-page::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 1.18in;
-      height: 0.92in;
-      background: var(--um-blue);
-      clip-path: polygon(0 0, 100% 0, 0 100%);
-    }
-
-    .resume-page::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 0.85in;
-      height: 5px;
-      background: var(--um-maize);
-    }
-
-    .resume-header {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
-
-    .resume-header h1 {
-      margin: 0 0 0 0.76in;
-      color: var(--um-blue);
-      font-size: 22pt;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      text-align: left;
-    }
-
-    .headline {
-      margin: 0.12rem 0 0 0.76in;
-      font-size: 10.4pt;
-      font-weight: 700;
-      text-align: left;
-    }
-
-    .contact-line {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      margin: 0.18rem 0 0 0.76in;
-      color: var(--muted);
-      font-size: 9.2pt;
-      gap: 0.08rem 0;
-    }
-
-    .contact-line span,
-    .contact-line a {
-      white-space: nowrap;
-    }
-
-    .contact-line span:not(:last-child)::after,
-    .contact-line a:not(:last-child)::after {
-      content: " | ";
-      padding: 0 0.34rem;
-      color: #7d8792;
-    }
-
-    .professional-summary {
-      margin: 0.22rem 0 0;
-      padding: 0.08in 0.12in;
-      color: #243342;
-      background: #f2f7fb;
-      border-left: 4px solid var(--um-maize);
-      font-size: 9.6pt;
-      line-height: 1.24;
-      text-align: left;
-    }
-
-    section {
-      margin-top: 0.32rem;
-    }
-
-    h2 {
-      display: flex;
-      align-items: center;
-      gap: 0.08in;
-      margin: 0 0 0.18rem;
-      padding: 0 0 0.08rem;
-      color: var(--um-blue);
-      background: transparent;
-      font-size: 10.6pt;
-      line-height: 1.15;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    h2::before {
-      content: "";
-      flex: 0 0 auto;
-      width: 0.08in;
-      height: 0.08in;
-      background: var(--um-maize);
-      transform: rotate(45deg);
-    }
-
-    h2::after {
-      content: "";
-      flex: 1 1 auto;
-      height: 1.4px;
-      background: #8faec6;
-    }
-
-    .entry {
-      position: relative;
-      margin-top: 0.2rem;
-      margin-left: 0.045in;
-      padding-left: 0.12in;
-      border-left: 1.2px solid #aac1d3;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .entry::before {
-      content: "";
-      position: absolute;
-      top: 0.18rem;
-      left: -0.045in;
-      width: 0.075in;
-      height: 0.075in;
-      background: var(--um-blue-light);
-      border: 1.5px solid #ffffff;
-      border-radius: 50%;
-      box-shadow: 0 0 0 1px #8faec6;
-    }
-
-    .entry + .entry {
-      margin-top: 0.34rem;
-    }
-
-    .entry-heading,
-    .education-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.35rem 1rem;
-    }
-
-    .entry-heading h3,
-    .education-row strong {
-      margin: 0;
-      color: var(--um-blue);
-      font-size: 10.3pt;
-      line-height: 1.18;
-    }
-
-    .entry-date,
-    .entry-location {
-      flex: 0 0 auto;
-      color: var(--um-blue);
-      font-size: 9.3pt;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .entry-meta,
-    .education-detail {
-      margin: 0.03rem 0 0;
-      color: var(--muted);
-      font-size: 9.3pt;
-      font-style: italic;
-    }
-
-    .education-detail {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .education-coursework {
-      margin: 0.1rem 0 0;
-    }
-
-    ul {
-      margin: 0.09rem 0 0;
-      padding-left: 1.05rem;
-    }
-
-    li {
-      margin: 0.025rem 0;
-      padding-left: 0.08rem;
-    }
-
-    li::marker {
-      color: var(--um-blue-light);
-    }
-
-    .skills-line {
-      margin: 0.1rem 0 0;
-    }
-
-    .skills-line strong {
-      color: var(--um-blue);
-    }
-
-    .skills-panel {
-      padding: 0.05in 0.09in 0.06in;
-      background: #f5f8fb;
-      border: 1px solid #dce6ef;
-      border-left: 4px solid var(--um-maize);
-    }
-
-    .skills-panel .skills-line:first-child {
-      margin-top: 0;
-    }
-
-    @media (max-width: 700px) {
-      body {
-        font-size: 10pt;
-      }
-
-      .resume-toolbar,
-      .resume-page {
-        width: 100%;
-      }
-
-      .resume-toolbar {
-        margin-top: 0;
-        padding: 0.75rem;
-        background: var(--paper);
-      }
-
-      .resume-page {
-        min-height: 0;
-        margin: 0;
-        padding: 1rem;
-        box-shadow: none;
-      }
-
-      .resume-page::before {
-        width: 0.72in;
-        height: 0.62in;
-      }
-
-      .resume-header h1,
-      .headline,
-      .contact-line {
-        margin-left: 0.48in;
-      }
-
-      .entry-heading,
-      .education-row,
-      .education-detail {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.05rem;
-      }
-
-      .entry-date,
-      .entry-location {
-        white-space: normal;
-      }
-    }
-
-    @page {
-      size: Letter;
-      margin: 0;
-    }
-
-    @media print {
-      html,
-      body {
-        width: 8.5in;
-        height: 11in;
-        margin: 0;
-        background: #ffffff;
-      }
-
-      body {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .resume-toolbar {
-        display: none;
-      }
-
-      .resume-page {
-        width: 8.5in;
-        height: 11in;
-        min-height: 11in;
-        margin: 0;
-        padding: 0.36in 0.5in 0.2in;
-        overflow: hidden;
-        box-shadow: none;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/resume.css">
 </head>
 
 <body>
   <nav class="resume-toolbar" aria-label="Resume actions">
     <a class="toolbar-link" href="index.html">Back to portfolio</a>
-    <button class="print-button" type="button" onclick="window.location.href='Mel-resume.pdf'">Download PDF</button>
+    <a class="print-button" href="Mel-resume.pdf" download>Download PDF</a>
   </nav>
 
   <main class="resume-page" aria-labelledby="resume-name">
@@ -403,9 +24,8 @@
       <address class="contact-line">
         <span>Ann Arbor, MI</span>
         <a href="mailto:bxybai@umich.edu">bxybai@umich.edu</a>
-        <a href="tel:+15177307221">517-730-7221</a>
-        <a href="https://www.linkedin.com/in/melody-bai-1101051212121212121212">LinkedIn</a>
-        <a href="https://github.com/catchafallingstar">GitHub</a>
+        <a rel="noopener noreferrer" href="https://www.linkedin.com/in/melody-bai-1101051212121212121212">LinkedIn</a>
+        <a rel="noopener noreferrer" href="https://github.com/catchafallingstar">GitHub</a>
       </address>
       <p class="professional-summary">Computer science student building accessible full-stack applications, backend and data systems, and automated testing tools.</p>
     </header>
@@ -465,7 +85,7 @@
       <h2 id="projects-heading">Projects</h2>
       <article class="entry">
         <div class="entry-heading">
-          <h3><a href="https://github.com/catchafallingstar/SourceTrustHiddenContentChecker">SourceTrust</a></h3>
+          <h3><a rel="noopener noreferrer" href="https://github.com/catchafallingstar/SourceTrustHiddenContentChecker">SourceTrust</a></h3>
           <span class="entry-date">Oct 2026 – Present</span>
         </div>
         <p class="entry-meta">Python, PyMuPDF, Ollama</p>
@@ -476,7 +96,7 @@
       </article>
       <article class="entry">
         <div class="entry-heading">
-          <h3><a href="https://github.com/jackc4444/accessibility_extension">Web Accessibility Chrome Extension</a></h3>
+          <h3><a rel="noopener noreferrer" href="https://github.com/jackc4444/accessibility_extension">Web Accessibility Chrome Extension</a></h3>
           <span class="entry-date">Sep – Dec 2026</span>
         </div>
         <p class="entry-meta">JavaScript, HTML, CSS, Usability Testing</p>
@@ -487,7 +107,7 @@
       </article>
       <article class="entry">
         <div class="entry-heading">
-          <h3><a href="https://github.com/catchafallingstar/professor-search-platform">Road to Research</a></h3>
+          <h3><a rel="noopener noreferrer" href="https://github.com/catchafallingstar/professor-search-platform">Road to Research</a></h3>
           <span class="entry-date">Jul 2026 – Present</span>
         </div>
         <p class="entry-meta">Python, Jac, LLMs, React, CSS, Streamlit, PostgreSQL</p>
@@ -498,7 +118,7 @@
       </article>
       <article class="entry">
         <div class="entry-heading">
-          <h3><a href="https://github.com/catchafallingstar/acc_info_convert_frontend">Accessible Infographic Converter</a></h3>
+          <h3><a rel="noopener noreferrer" href="https://github.com/catchafallingstar/acc_info_convert_frontend">Accessible Infographic Converter</a></h3>
           <span class="entry-date">May – Jun 2026</span>
         </div>
         <p class="entry-meta">React, Vite, Django, Python</p>

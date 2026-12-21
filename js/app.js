@@ -1,8 +1,21 @@
+const externalHosts = new Set([
+  "github.com", "linkedin.com", "www.linkedin.com", "acc-info-convert-frontend.vercel.app",
+  "catchafallingstar.pythonanywhere.com", "patrickyang23.github.io"
+]);
+function allowedLink(value) {
+  if (value === "resume.html" || value === "mailto:bxybai@umich.edu") return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password && externalHosts.has(url.host);
+  } catch { return false; }
+}
 const $ = (id) => document.getElementById(id);
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
   Object.entries(attrs).forEach(([k, v]) => {
+    if (k === "href" && !allowedLink(v)) return;
+    if (k === "src" && !/^assets\/[\w-]+\.(png|jpg|jpeg|webp)$/i.test(v)) return;
     if (k === "class") node.className = v;
     else if (k === "text") node.textContent = v;
     else node.setAttribute(k, v);
@@ -14,9 +27,9 @@ function el(tag, attrs = {}, children = []) {
 function renderContact(data) {
   const wrap = $("contact");
   data.contact.forEach((c) => {
-    const row = el("div", { style: "margin-bottom: 15px;" });
+    const row = el("div", { class: "contact-line" });
     row.appendChild(el("div", { class: "muted", text: c.label }));
-    if (c.url) row.appendChild(el("a", { href: c.url, text: c.value, target: "_blank" }));
+    if (c.url) row.appendChild(el("a", { href: c.url, text: c.value, target: "_blank", rel: "noopener noreferrer" }));
     else row.appendChild(el("div", { text: c.value }));
     wrap.appendChild(row);
   });
@@ -49,7 +62,7 @@ function renderExperience(data) {
     box.appendChild(el("div", { class: "item-title", text: x.role }));
     box.appendChild(el("div", { class: "muted", text: `${x.org} | ${x.years}` }));
     const ul = el("ul", { class: "bullets" });
-    x.bullets.forEach((b) => ul.appendChild(el("li", { text: b, style: "margin-bottom: 8px;" })));
+    x.bullets.forEach((b) => ul.appendChild(el("li", { text: b, class: "experience-line" })));
     box.appendChild(ul);
     wrap.appendChild(box);
   });
@@ -67,10 +80,10 @@ function projectCard(p) {
     media.appendChild(img);
   } else {
     const imgPlaceholder = el("div", { class: "project-img-placeholder" });
-    const icon = el("i", { class: "fas fa-code", style: "font-size: 3rem; color: var(--border); opacity: 0.6;" });
+    const icon = el("i", { class: "code-symbol", text: "</>" });
     const text = el("div", { 
       text: p.tags && p.tags.length > 0 ? p.tags[0] : "Project", 
-      style: "margin-top: 10px; font-weight: bold; color: var(--border); opacity: 0.8; text-transform: uppercase; letter-spacing: 2px;" 
+      class: "preview-label" 
     });
     
     imgPlaceholder.appendChild(icon);
@@ -103,7 +116,7 @@ function projectCard(p) {
   const links = el("div", { class: "project-links" });
   if (p.links && p.links.length > 0) {
     p.links.forEach((l) => {
-      links.appendChild(el("a", { href: l.url, target: "_blank", rel: "noreferrer", text: l.label + " ↗" }));
+      links.appendChild(el("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label + " ↗" }));
     });
   } else {
     const privateSpan = el("span", { class: "project-private", text: "Code private — available upon request" });
@@ -117,7 +130,7 @@ function projectCard(p) {
 
 function renderProjects(data) {
   const wrap = $("projects");
-  wrap.innerHTML = "";
+  wrap.replaceChildren();
   const orderedProjects = data.projects
     .map((project, index) => ({ project, index }))
     .sort((a, b) => {
@@ -141,21 +154,21 @@ function renderProjects(data) {
 function renderLinks(data) {
   const wrap = $("links");
   if (!wrap) return;
-  wrap.innerHTML = ""; // Clear out any existing links
+  wrap.replaceChildren(); // Clear out any existing links
 
   data.links.forEach((l) => {
     // Check if the link has an icon defined in data.js
     if (l.icon) {
       // Create the Icon
-      const iconEl = el("i", { class: l.icon });
+      const iconEl = el("span", { text: l.label.replace(" Profile", "") });
 
       // Wrap it in the <a> tag
-      const a = el("a", { class: "btn icon-link", href: l.url, target: "_blank", rel: "noreferrer", title: l.label }, [iconEl]);
+      const a = el("a", { class: "btn icon-link", href: l.url, target: "_blank", rel: "noopener noreferrer", title: l.label }, [iconEl]);
 
       wrap.appendChild(a);
     } else {
       // Fallback: If you forgot to add an icon, it just draws text like before
-      const a = el("a", { class: "btn icon-link", href: l.url, target: "_blank", rel: "noreferrer", text: l.label });
+      const a = el("a", { class: "btn icon-link", href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label });
       wrap.appendChild(a);
     }
   });
@@ -182,7 +195,7 @@ function setupProjectFilters(data) {
     filterToggle.setAttribute("aria-expanded", String(isOpening));
   });
 
-  filtersWrap.innerHTML = "";
+  filtersWrap.replaceChildren();
   // Use the same labels for buttons and matching, including new project data.
   const key = label => label.trim().toLowerCase();
   const domains = new Map();
@@ -262,7 +275,9 @@ function setupProjectFilters(data) {
    * technology/domain filter with words from a project title or description.
    */
   const updateSearch = () => {
-    currentSearch = normalizeSearch(searchInput.value);
+    const bounded = searchInput.value.slice(0, 120).replace(/[\u0000-\u001f\u007f]/g, " ");
+    if (bounded !== searchInput.value) searchInput.value = bounded;
+    currentSearch = normalizeSearch(bounded).trim();
     searchClear.classList.toggle("hidden", !currentSearch);
     renderFilteredProjects();
   };
@@ -449,16 +464,11 @@ function typeEffect(elementId, text, speed) {
   }
   
   let i = 0;
-  element.innerHTML = ""; // Clear it initially
+  element.replaceChildren(); // Clear it initially
   
   function type() {
     if (i < text.length) {
-      // Handle line breaks correctly so it formats beautifully
-      if (text.charAt(i) === '\n') {
-        element.innerHTML += '<br>';
-      } else {
-        element.innerHTML += text.charAt(i);
-      }
+      element.append(text.charAt(i));
 
       // Keep the newest typed text and cursor visible inside the terminal.
       if (terminalBody) {
